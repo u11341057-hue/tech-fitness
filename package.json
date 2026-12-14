@@ -1,0 +1,7 @@
+{
+  "name": "tech-fitness-dashboard-clone",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

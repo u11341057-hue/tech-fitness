@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全民科技體適能檢測</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .fitness-timer,.recovery-clock{text-align:center;font-size:54px;font-weight:900;letter-spacing:2px;color:#21485a;margin:20px 0}.beat{text-align:center;background:#eef8f5;border-radius:16px;padding:16px;margin-bottom:18px}.beat span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#39a786;box-shadow:0 0 0 8px #d8f1e9;margin-right:10px;animation:pulse 1s infinite}.beat b,.beat small{display:block}.beat small{color:#72808a;margin-top:4px}.heart-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.heart-inputs label{font-size:12px;color:#6d7c84}.heart-inputs input{display:block;width:100%;margin-top:6px;padding:10px 6px;border:1px solid #d7e0e3;border-radius:9px;font:inherit}.fitness-button{width:100%;height:45px;border:0;border-radius:11px;background:#39a786;color:#fff;font:800 15px inherit;cursor:pointer}.result-score{text-align:center;color:#2e9b82;font-size:72px;font-weight:900;margin:8px}.result-score small{font-size:18px;margin-left:5px}@keyframes pulse{50%{transform:scale(1.25);opacity:.65}}
+      .camera-frame{position:relative;background:#102d3d;border-radius:16px;overflow:hidden;height:230px}.camera-frame video,.camera-mini video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}.camera-frame span{position:absolute;left:12px;bottom:10px;color:#fff;background:#173448cc;padding:6px 9px;border-radius:8px;font-size:12px}.camera-guide{position:absolute;inset:18px 28%;border:2px dashed #72d3b3;border-radius:45%}.camera-note{font-size:13px;color:#71808a}.camera-mini{position:relative;height:130px;border-radius:14px;overflow:hidden;background:#102d3d;margin:12px 0}.camera-mini span{position:absolute;left:10px;bottom:8px;color:#fff;font-size:11px;background:#173448cc;padding:5px 8px;border-radius:7px}
+      .distance-input{background:#f1f7f6;padding:18px;border-radius:14px;margin:18px 0}.distance-input label{display:block;font-weight:700;color:#315463}.distance-input input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #cbdcdd;border-radius:9px;font:inherit}.distance-input small{display:block;color:#71808a;margin-top:8px}
+      .flight-input{background:#f1f7f6;padding:18px;border-radius:14px;margin:18px 0}.flight-input label{display:block;font-weight:700;color:#315463}.flight-input input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #cbdcdd;border-radius:9px;font:inherit}.flight-input small{display:block;color:#71808a;margin-top:8px}
+      .calibration-input{background:#f1f7f6;padding:14px 16px;border-radius:14px;margin:15px 0}.calibration-input label{font-weight:700;color:#315463}.calibration-input input{width:100%;display:block;margin-top:7px;padding:10px;border:1px solid #cbdcdd;border-radius:9px;font:inherit}.calibration-input small{display:block;color:#71808a;margin-top:7px}.cmj-results{display:grid;gap:8px;margin:14px 0}.cmj-results div{display:flex;justify-content:space-between;background:#f1f7f6;border-radius:10px;padding:10px 12px;color:#61747c}.cmj-results small{color:#819097}
+      .camera-guide{display:none}
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="側邊導覽">
+        <button class="close-sidebar" id="closeSidebar" aria-label="關閉側邊欄" style="display:none">×</button>
+        <div class="brand">
+          <div class="brand-mark">TF</div>
+          <div>
+            <div class="brand-name">TECH FITNESS</div>
+            <div class="brand-subtitle">全民科技體適能檢測</div>
+          </div>
+        </div>
+        <nav><button class="nav-item active" data-view="dashboard">⌂ <span>檢測總覽</span></button><button class="nav-item" data-view="records">▤ <span>個人紀錄</span></button><button class="nav-item" data-view="profile">◎ <span>個人資料</span></button></nav>
+        <div class="sidebar-footer"><small>研發著作權</small><span>台北市立大學運動健康科學系</span><span>傅思凱助理教授</span></div><button class="switch-user" id="switchUser">切換使用者</button>
+      </aside>
+      <main class="main"><header class="topbar"><button class="menu" id="menuButton">☰</button><div class="date" id="date"></div><div class="user"><div class="avatar" id="avatar">S</div><div><strong id="userName">sky</strong><small>本機使用者</small></div></div></header><div id="content"></div></main>
+    </div><div class="overlay" id="overlay"></div><div class="modal" id="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-icon" id="modalIcon">♥</div><p class="kicker" id="modalKicker"></p><h2 id="modalTitle"></h2><p id="modalBody"></p><button id="modalAction">開始準備</button></div>
+    <script src="app.js"></script>
+    <script src="feature.js"></script>
+    <script src="camera.js"></script>
+    <script src="flexibility.js"></script>
+    <script src="cmj.js"></script>
+    <script src="cmj-auto.js"></script>
+    <script src="pushup.js"></script>
+  </body>
